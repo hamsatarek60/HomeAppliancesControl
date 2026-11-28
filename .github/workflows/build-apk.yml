@@ -1,10 +1,6 @@
+name: Build APK
 
-name: Build Android APK
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [ main, master ]
+on: [push, workflow_dispatch]
 
 jobs:
   build:
@@ -15,18 +11,16 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-
-      - uses: android-actions/setup-android@v3
+          java-version: 17
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: 8.9
 
-      - name: Build APK
+      - name: Build debug APK
         run: gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: HomeAppliancesControl-debug-apk
+          name: app-debug
           path: app/build/outputs/apk/debug/app-debug.apk
